@@ -13,3 +13,18 @@ Thumbs.db
 
 # Generated Overleaf bundle (regenerable from paper/)
 hemm_fleet_paper_latex.zip
+
+# LaTeX build artifacts (keep .tex/.bib/.png sources, drop build output)
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+rp/main.pdf
+paper/main.pdf
