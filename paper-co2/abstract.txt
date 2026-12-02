@@ -1,0 +1,22 @@
+Fleet Intelligence and HEMM Operations: Learning and Design Intelligence Perspective
+
+Abstract
+
+Surface coal mining moves material with fleets of heavy earth-moving machinery
+(HEMM), whose productivity depends on dispatch, that is, assigning haul trucks
+to loaders and dumps. We study this as a learning and design problem: how to
+build a dispatch policy that outperforms the simple hand-coded rules used in
+practice. Using an instrumented physics-based haulage simulator as a data
+source, we log per-second telemetry and lifecycle events and build a trip-level
+dataset of haulage cycles. From this data we study ETA (expected travel time)
+prediction, progressing from classical regressors to graph-based models over the
+mine road graph, and use the learned ETA to inform dispatch design. We then
+compare four reinforcement-learning dispatch architectures, namely per-truck,
+one-for-all (central), per-mine bidding, and universal mine-dump policies,
+against six hand-coded heuristics, including round-robin, FIFO, and load-balance
+rules, under an identical fairness contract, taking a naive round-robin rule as
+the primary baseline. All four learned policies reduce mean trip duration
+relative to this baseline (399.6 s) by 28.9% to 33.1%. The winner, the per-mine
+bidding architecture, reaches 267.4 s, a 33.1% cycle-time reduction. Centrally
+learned, ETA-aware dispatch thus delivers strong fleet performance from realistic
+operational data alone.

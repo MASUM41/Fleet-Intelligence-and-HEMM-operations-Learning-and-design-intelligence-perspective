@@ -1,0 +1,88 @@
+% =====================================================================
+%  Paper skeleton — Fleet Intelligence & HEMM Operations project
+%  Compile:  pdflatex main && bibtex main && pdflatex main && pdflatex main
+%            (or simply: latexmk -pdf main)
+%  Class: IEEEtran (conference style, ships with MiKTeX/TeX Live).
+% =====================================================================
+\documentclass[conference]{IEEEtran}
+
+% --- If IEEEtran.cls is unavailable, comment the line above and
+%     uncomment the two lines below for a generic two-column layout ----
+% \documentclass[10pt,twocolumn]{article}
+% \usepackage[a4paper,margin=2cm]{geometry}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{cite}
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{figures/}}
+
+% ---------- title & authors (EDIT AUTHORS) -----------------------------
+\title{Fleet Intelligence for Autonomous HEMM Operations:\\
+A Simulation-to-Learning Study of Truck Dispatch\\and ETA Prediction}
+
+\author{
+\IEEEauthorblockN{Author One\IEEEauthorrefmark{1}, Author Two\IEEEauthorrefmark{2}, Author Three\IEEEauthorrefmark{3}}
+\IEEEauthorblockA{\IEEEauthorrefmark{1}Department / Institute, email@example.com}
+\IEEEauthorblockA{\IEEEauthorrefmark{2}Department / Institute, email@example.com}
+\IEEEauthorblockA{\IEEEauthorrefmark{3}Department / Institute, email@example.com}
+}
+
+\begin{document}
+\maketitle
+
+% =====================================================================
+\begin{abstract}
+Surface coal mining moves material with fleets of heavy earth-moving
+machinery (HEMM), whose productivity depends on dispatch---assigning haul
+trucks to loaders and dumps. As haulage turns autonomous, dispatch becomes
+a learning and control problem, yet comparing hand-crafted rules against
+learned policies needs an instrumented environment with realistic fleet
+dynamics. We present an end-to-end fleet-intelligence pipeline for
+autonomous HEMM operations. A physics-based simulator drives trucks with
+model-predictive control, cooperative collision avoidance, and adaptive
+cruise following over a three-tier stack---global dispatch, congestion-aware
+routing, and local path tracking---on a $\sim$300-node mine road network,
+logging per-second telemetry and lifecycle events. From 182 haulage cycles
+we build a trip dataset and study ETA prediction, progressing from
+classical regressors to graph features and GraphSAGE over the road graph.
+The learned ETA feeds dispatch design, where we compare four
+reinforcement-learning architectures against six hand-coded
+heuristics---including round-robin, FIFO, and queue-aware
+ETA-minimisation---under an identical fairness contract, using
+ETA-minimisation as the strongest beatable baseline and a perfect-foresight
+greedy rule as an oracle ceiling. All four learned policies cut mean trip
+duration versus the ETA-minimisation baseline (299.5\,s) by 5.2--10.7\%,
+the best per-mine architecture reaching 267.4\,s---a 10.7\% cycle-time
+reduction that meets or exceeds the perfect-foresight oracle (272.3\,s).
+Centrally learned, ETA-aware dispatch thus recovers near-oracle fleet
+performance from realistic observations alone.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Heavy earth-moving machinery (HEMM), fleet dispatch, autonomous haulage,
+model predictive control, reinforcement learning, ETA prediction,
+graph neural networks, mining simulation.
+\end{IEEEkeywords}
+
+% =====================================================================
+\input{sections/01_introduction}
+\input{sections/02_related_work}
+\input{sections/03_simulation_platform}
+\input{sections/04_data_pipeline}
+\input{sections/05_eta_prediction}
+\input{sections/06_dispatch_rl}
+\input{sections/07_results}
+\input{sections/08_discussion}
+\input{sections/09_conclusion}
+
+% =====================================================================
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

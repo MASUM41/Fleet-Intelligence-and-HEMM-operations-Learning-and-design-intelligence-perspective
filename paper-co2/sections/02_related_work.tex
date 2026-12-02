@@ -1,0 +1,30 @@
+% ---------------------------------------------------------------------
+\section{Related Work}
+% GOAL: position the paper. Suggested subsections below; 1 paragraph each.
+% Add real citations in references.bib and cite them here.
+% ---------------------------------------------------------------------
+
+\subsection{Autonomous Haulage and Fleet Dispatch}
+Industrial autonomous haulage systems and classical dispatch heuristics
+(nearest-truck, queue-aware, and ETA-based rules) form the operational
+baseline for material handling in surface mines; operations-research
+formulations cast assignment as linear or dynamic programs. Our hand-coded
+policy ladder draws directly from this family.
+
+\subsection{Model Predictive Control for Heavy Vehicles}
+Model-predictive control and iLQR are widely used for trajectory tracking
+of heavy vehicles, with adaptive cruise following and cooperative collision
+avoidance realised through shared planned trajectories. The simulator in
+this work uses the same control ingredients at the truck level.
+
+\subsection{Travel-Time (ETA) Prediction}
+Travel-time prediction ranges from classical regressors to
+road-network and graph-based models, including inductive graph neural
+networks such as GraphSAGE \cite{hamilton2017graphsage}, which we adopt for
+learning over the mine road graph.
+
+\subsection{Reinforcement Learning for Dispatch}
+Value-based deep reinforcement learning, from DQN \cite{mnih2015human} to
+Double DQN \cite{vanhasselt2016deep}, provides the learning machinery for
+our dispatch agents, while the sequential decision formulation follows the
+standard reinforcement-learning framework \cite{sutton2018reinforcement}.
